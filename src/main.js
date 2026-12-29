@@ -150,11 +150,11 @@ sections.forEach((s) => s.world.addEventListener('focusin', (e) => {
   if (open && e.target.matches(':focus-visible') && !settled) scrollTo(0, s.top + 1)
 }))
 
-const go = (slug) => {
+const go = (slug, jump) => {
   const s = sections.find((x) => x.slug === slug)
   if (!s) return false
   tops()
-  scrollTo({ top: s.top + 1, behavior: still || Math.abs(s.top - scrollY) > vh * 4 ? 'auto' : 'smooth' })
+  scrollTo({ top: s.top + 1, behavior: jump || still || Math.abs(s.top - scrollY) > vh * 4 ? 'auto' : 'smooth' })
   return true
 }
 document.addEventListener('click', (e) => {
@@ -197,7 +197,8 @@ document.fonts?.ready.then(() => { tops(); update() })
 // Fetch the rest quietly, so fast scrollers never wait for a demo.
 addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => Object.values(toys).forEach((get) => get().catch(() => {}))))
 
-if (location.hash) requestAnimationFrame(() => go(location.hash.slice(1)))
+// A shared link opens its section. On a reload the browser puts the reader back where they were.
+if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') requestAnimationFrame(() => go(location.hash.slice(1), true))
 
 import('./hero.js').then((m) => {
   scene = m.default($('.hero-gl'), $('.tile-tag'), sections.map((s) => ({ slug: s.slug, name: s.h2.textContent, icon: s.icon.src.replace('-180', '') })), { icon: ICON, go })
