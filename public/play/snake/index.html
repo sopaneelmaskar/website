@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8aa94f" />
+    <meta name="description" content="The classic Nokia snake, rebuilt for full-touch phones. Swipe to steer." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Snake" />
+    <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+    
+
+    
+    <meta name="robots" content="noindex" />
+    <title>Snake</title>
+    <script type="module" crossorigin src="./assets/index-B_LNTdNK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CXDOT89V.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="hud" data-no-gesture>
+        <div class="hud-cell hud-start">
+          <span class="hud-label">Score</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-cell hud-mid">
+          <span class="hud-label" id="hud-mid-label">Best</span>
+          <span class="hud-value" id="hud-best">0</span>
+        </div>
+        <div class="hud-cell hud-end">
+          <button id="btn-sound" class="icon-btn" type="button" data-no-gesture aria-label="Toggle sound">
+            <span id="icon-sound">♪</span>
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" data-no-gesture aria-label="Pause">
+            <span id="icon-pause">❙❙</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="stage">
+        <canvas id="board" tabindex="-1" aria-label="Snake playfield"></canvas>
+        <p id="steer-hint" class="steer-hint" hidden>
+          <span class="steer-hint-arrow">↑</span>
+          <span id="steer-hint-text">Swipe anywhere to steer</span>
+        </p>
+      </main>
+
+      <!-- Start menu -->
+      <section id="screen-start" class="overlay" data-no-gesture>
+        <div class="panel">
+          <h1 class="title">Snake</h1>
+          <p class="subtitle" id="start-subtitle">Swipe anywhere to steer</p>
+
+          <div class="options">
+            <div class="option" role="group" aria-label="Game">
+              <span class="option-label">Game</span>
+              <div class="segmented" id="opt-run">
+                <button type="button" data-value="free" data-no-gesture>Free</button>
+                <button type="button" data-value="journey" data-no-gesture>Journey</button>
+                <button type="button" data-value="daily" data-no-gesture>Daily</button>
+              </div>
+              <span class="option-hint run-info" id="run-info"></span>
+              <button id="btn-journey-reset" class="link-btn option-hint" type="button" data-no-gesture hidden>Start over from stage 1</button>
+            </div>
+
+            <div class="option" role="group" aria-label="Controls">
+              <span class="option-label">Controls</span>
+              <div class="segmented" id="opt-controls">
+                <button type="button" data-value="swipe" data-no-gesture>Swipe</button>
+                <button type="button" data-value="tap" data-no-gesture>Tap</button>
+                <button type="button" data-value="both" data-no-gesture>Both</button>
+              </div>
+            </div>
+
+            <div class="options" id="free-options">
+            <div class="option" role="group" aria-label="Walls">
+              <span class="option-label">Walls</span>
+              <div class="segmented" id="opt-mode">
+                <button type="button" data-value="classic" data-no-gesture>Classic</button>
+                <button type="button" data-value="wrap" data-no-gesture>Wrap</button>
+              </div>
+            </div>
+
+            <div class="option" role="group" aria-label="Speed">
+              <span class="option-label">Speed</span>
+              <div class="segmented segmented-levels segmented-speed" id="opt-speed"></div>
+              <span class="option-hint" id="speed-name"></span>
+            </div>
+
+            <div class="option" role="group" aria-label="Maze">
+              <span class="option-label">Maze</span>
+              <div class="segmented segmented-levels" id="opt-level"></div>
+              <span class="option-hint" id="level-name"></span>
+            </div>
+            </div>
+          </div>
+
+          <button id="btn-play" class="primary-btn" type="button" data-no-gesture>Play</button>
+
+          <details id="style-panel" class="menu-details">
+            <summary data-no-gesture>Snake style</summary>
+            <canvas id="style-preview" class="style-preview" aria-hidden="true"></canvas>
+            <div class="options">
+              <div class="option" role="group" aria-label="Color">
+                <span class="option-label">Color</span>
+                <div class="swatches" id="opt-color"></div>
+              </div>
+              <div class="option" role="group" aria-label="Skin">
+                <span class="option-label">Skin</span>
+                <div class="segmented" id="opt-skin">
+                  <button type="button" data-value="smooth" data-no-gesture>Smooth</button>
+                  <button type="button" data-value="blocks" data-no-gesture>Blocks</button>
+                  <button type="button" data-value="beads" data-no-gesture>Beads</button>
+                  <button type="button" data-value="stripes" data-no-gesture>Stripes</button>
+                </div>
+              </div>
+              <div class="option" role="group" aria-label="Ghost">
+                <span class="option-label">Ghost</span>
+                <div class="segmented" id="opt-ghost">
+                  <button type="button" data-value="on" data-no-gesture>On</button>
+                  <button type="button" data-value="off" data-no-gesture>Off</button>
+                </div>
+                <span class="option-hint">Race a faint replay of your best run</span>
+              </div>
+            </div>
+          </details>
+
+          <details id="stats-panel" class="menu-details">
+            <summary data-no-gesture>Stats &amp; badges</summary>
+            <dl class="stats" id="stats-list"></dl>
+            <ul class="badges" id="badge-list"></ul>
+          </details>
+
+          <button id="ad-privacy" class="ghost-btn" type="button" hidden>Ad privacy choices</button>
+          <p id="ad-privacy-status" role="status" hidden></p>
+          <details id="ad-info" hidden>
+            <summary>About ads</summary>
+            <p>Snake requests non-personalized ads. Your score, maze and settings stay on this device.</p>
+            <a id="ad-report" hidden>Report an inappropriate ad</a>
+          </details>
+          <div class="board-list">
+            <h2 class="board-list-title">High scores</h2>
+            <ol id="start-leaderboard" class="scores"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause -->
+      <section id="screen-pause" class="overlay" data-no-gesture hidden>
+        <div class="panel panel-compact">
+          <h1 class="title">Paused</h1>
+          <button id="btn-resume" class="primary-btn" type="button" data-no-gesture>Resume</button>
+          <button id="btn-quit" class="ghost-btn" type="button" data-no-gesture>Main menu</button>
+        </div>
+      </section>
+
+      <!-- Journey stage cleared -->
+      <section id="screen-clear" class="overlay" data-no-gesture hidden>
+        <div class="panel panel-compact">
+          <h1 class="title">Clear</h1>
+          <p class="subtitle" id="clear-stage">Stage 1 of 10</p>
+          <div class="final">
+            <div>
+              <span class="hud-label">Score</span>
+              <span class="final-score" id="clear-score">0</span>
+            </div>
+            <div>
+              <span class="hud-label">Next stage</span>
+              <span class="final-score" id="clear-next-stage">2</span>
+            </div>
+          </div>
+          <p class="option-hint" id="clear-next"></p>
+          <button id="btn-next" class="primary-btn" type="button" data-no-gesture>Next stage</button>
+          <button id="btn-clear-menu" class="ghost-btn" type="button" data-no-gesture>Main menu</button>
+        </div>
+      </section>
+
+      <!-- Game over -->
+      <section id="screen-over" class="overlay" data-no-gesture hidden>
+        <div class="panel">
+          <h1 class="title" id="result-title">Game over</h1>
+          <p id="over-banner" class="banner" hidden>New high score</p>
+          <p id="over-detail" class="subtitle result-detail" hidden></p>
+          <div class="final">
+            <div>
+              <span class="hud-label">Score</span>
+              <span class="final-score" id="over-score">0</span>
+            </div>
+            <div>
+              <span class="hud-label">Best</span>
+              <span class="final-score" id="over-best">0</span>
+            </div>
+          </div>
+          <div id="initials" class="initials" role="group" aria-label="Your initials" hidden>
+            <span class="option-label">Your initials</span>
+            <div class="initials-slots" id="initials-slots"></div>
+          </div>
+          <div id="over-badges" class="unlocked" role="status" hidden></div>
+          <button id="btn-again" class="primary-btn" type="button" data-no-gesture>Play again</button>
+          <button id="btn-reward" class="ghost-btn" type="button" data-no-gesture hidden>Watch ad · 30 min ad-free</button>
+          <p id="ad-free-status" class="option-hint" role="status" hidden></p>
+          <button id="btn-menu" class="ghost-btn" type="button" data-no-gesture>Main menu</button>
+
+          <div class="board-list">
+            <h2 class="board-list-title">High scores</h2>
+            <ol id="over-leaderboard" class="scores"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>

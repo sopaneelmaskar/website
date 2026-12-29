@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sopaneel Maskar: iPhone apps you can try right here</title>
+  <meta name="description" content="Seven free iPhone apps by Sopaneel Maskar, each with a working piece you can use on this page: portraits, PDFs, driving alerts, file transfer, early learning and two games." />
+  <meta name="theme-color" content="#d9dedf" />
+  <!--head-->
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body class="home">
+  <a class="skip" href="#ai-portrait">Skip to the apps</a>
+
+  <header class="top">
+    <a class="brand" href="#top">Sopaneel Maskar</a>
+    <a class="top-cta" href="#contact">Work with me</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="pin">
+        <canvas class="hero-gl" aria-hidden="true"></canvas>
+        <div class="hero-text">
+          <h1>Try my apps before you install them.</h1>
+          <p>I’m Sopaneel Maskar. I build apps on my own, and seven of them are free on the App Store. Each one opens below with a working piece you can use right now.</p>
+          <a class="btn" href="#ai-portrait">Open the first app</a>
+        </div>
+        <div class="tile-tag" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="app" id="ai-portrait" data-toy="portrait">
+      <div class="pin"><div class="stage"><div class="world w-portrait">
+        <div class="toy">
+          <canvas role="img" aria-label="A studio portrait lit from one side. The slider moves the light."></canvas>
+          <div class="lamp" aria-hidden="true"></div>
+          <p class="light-name" aria-live="polite"></p>
+          <label class="slider"><span class="sr">Light position</span><input type="range" min="-100" max="100" value="46" /></label>
+        </div>
+        <div class="copy">
+          <h2>AI Portrait</h2>
+          <p class="lead">Move the light.</p>
+          <p>These pictures come from the app’s own lighting engine, made from one ordinary photo. <span class="x">Choose a look, change the backdrop, or print a sheet of ID photos. Your photos are edited on your device.</span></p>
+          <!--actions:ai-portrait-->
+          <p class="fine">The person in this sample was made with AI.</p>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app" id="daily-tools" data-toy="redact">
+      <div class="pin"><div class="stage"><div class="world w-daily">
+        <div class="copy">
+          <h2>Daily Tools</h2>
+          <p class="lead">Drag across anything private on this bill.</p>
+          <p>The app does the same to real PDFs, and takes the words out of the file instead of just covering them. <span class="x">It also compresses to an exact size, signs, scans, fills forms and turns statements into spreadsheets.</span></p>
+          <!--actions:daily-tools-->
+        </div>
+        <div class="toy">
+          <article class="bill" aria-label="A made-up electricity bill">
+            <h3>City Power Distribution</h3>
+            <p class="bill-sub">Electricity bill, December 2026</p>
+            <dl>
+              <div><dt>Name</dt><dd data-kind="Names">Anita Rao</dd></div>
+              <div><dt>Address</dt><dd data-kind="Addresses">Flat 3B, Sai Heights, Baner Road, Pune</dd></div>
+              <div><dt>Mobile</dt><dd data-kind="Phone numbers">+91 98765 43210</dd></div>
+              <div><dt>Consumer no.</dt><dd data-kind="ID numbers">1700 1234 5678</dd></div>
+            </dl>
+            <table><tbody>
+              <tr><th>Units used</th><td>268 kWh</td></tr>
+              <tr><th>Energy charges</th><td>Rs. 1,986</td></tr>
+              <tr><th>Fixed charges and duty</th><td>Rs. 354</td></tr>
+              <tr class="sum"><th>Pay by 28 December</th><td>Rs. 2,340</td></tr>
+            </tbody></table>
+            <div class="marker" aria-hidden="true"></div>
+          </article>
+          <div class="chips" role="group" aria-label="Find private details"></div>
+          <p class="toy-note" aria-live="polite">Or let it find them for you.</p>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app" id="simple-adas" data-toy="road">
+      <div class="pin"><div class="stage"><div class="world w-road">
+        <div class="toy">
+          <canvas class="gl" role="img" aria-label="A simulated night drive behind other traffic"></canvas><canvas class="hud" aria-hidden="true"></canvas>
+          <button class="gas" type="button">Hold to speed up</button>
+        </div>
+        <div class="copy">
+          <h2>Simple ADAS</h2>
+          <p class="lead">Get too close and see what happens.</p>
+          <p><span class="x">Mount your iPhone facing the road.</span> It follows the vehicles and people ahead and speaks up when a gap closes too fast. <span class="x">Detection runs on the phone, with no connection.</span></p>
+          <!--actions:simple-adas-->
+          <p class="fine">This is a simulation. The app gives advice only: it never steers or brakes, and it can’t see everything.</p>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app" id="ai-file-transfer" data-toy="transfer">
+      <div class="pin"><div class="stage"><div class="world w-transfer">
+        <div class="copy">
+          <h2>AI File Transfer</h2>
+          <p class="lead">Throw a photo to the other phone.</p>
+          <p>Photos, videos and files go straight to the device next to you over your own Wi-Fi, encrypted, with no cloud and no account.</p>
+          <!--actions:ai-file-transfer-->
+        </div>
+        <div class="toy">
+          <div class="device from"><p class="device-bar">My iPhone</p><div class="tray"></div></div>
+          <div class="device to"><p class="device-bar">Maya’s iPhone</p><div class="tray"></div>
+            <div class="sheet" hidden><strong>My iPhone wants to send</strong><span class="sheet-file"></span><div><button type="button" data-a="no">Decline</button><button type="button" data-a="yes">Accept</button></div></div>
+          </div>
+          <canvas aria-hidden="true"></canvas>
+          <p class="toy-note" aria-live="polite">Drag a photo across, or tap it.</p>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app" id="shivbaa-learning" data-toy="trace">
+      <div class="pin"><div class="stage"><div class="world w-shivbaa">
+        <div class="toy">
+          <div class="slate">
+            <svg class="trace" viewBox="0 0 400 400" role="img" aria-label="A letter to trace"><path class="t-base"/><path class="t-fill"/><path class="t-dots"/><g class="t-knob"><circle r="27"/><path d="M-7 -10 L9 0 L-7 10"/></g></svg>
+            <img class="sticker" alt="" width="256" height="256" />
+          </div>
+          <p class="word" aria-live="polite"></p>
+          <div class="trace-btns"><button type="button" class="show">Show me</button><button type="button" class="next">Next letter</button></div>
+        </div>
+        <div class="copy">
+          <h2>Shivbaa Learning</h2>
+          <p class="lead">Trace the letter with your finger.</p>
+          <p>Numbers, letters and first words for ages 3 to 5. <span class="x">Everything is spoken aloud, and a wrong tap just gets another try.</span> No ads and nothing to buy.</p>
+          <!--actions:shivbaa-learning-->
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app" id="wickloop" data-toy="wick">
+      <div class="pin"><div class="stage"><div class="world w-wick">
+        <div class="toy"><canvas role="img" aria-label="A small demo of Wickloop. Your pointer is the light."></canvas><p class="toy-note"></p></div>
+        <div class="copy">
+          <h2>Wickloop</h2>
+          <p class="lead">Every death becomes your teammate.</p>
+          <p>Move your light around. In a few seconds the night rewinds, and the path you just took comes back to fight beside you.</p>
+          <!--actions:wickloop-->
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="app last" id="snakegrows" data-toy="snake">
+      <div class="pin"><div class="stage"><div class="world w-snake">
+        <canvas class="field" aria-hidden="true"></canvas>
+        <div class="copy">
+          <h2>SnakeGrows</h2>
+          <p class="lead">Steer with your thumb, anywhere on the screen.</p>
+          <p>The handset classic, rebuilt for a phone with no buttons. <span class="x">Tap the grass to feed the big one, or play the real game on the phone.</span></p>
+          <!--actions:snakegrows-->
+        </div>
+        <div class="toy">
+          <div class="phone"><img src="/toys/snake-menu.webp" alt="" width="750" height="1534" loading="lazy" /><iframe title="SnakeGrows, playable"></iframe><button type="button" class="phone-start"><span>Play SnakeGrows</span></button></div>
+        </div>
+      </div></div></div>
+    </section>
+
+    <section class="promise">
+      <h2>What you can count on</h2>
+      <ul>
+        <li><strong>No sign-up.</strong> None of the seven asks you to make an account.</li>
+        <li><strong>Your files stay with you.</strong> Photos, documents and camera video are processed on your device.</li>
+        <li><strong>Free to download.</strong> Six apps are paid for by ads. Shivbaa Learning, made for small children, has none.</li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-in">
+        <div>
+          <h2>Want an app like these?</h2>
+          <p>I can build one for you, or fit one of mine to your business. Tell me what you need and I’ll reply by email.</p>
+          <!--mail-->
+        </div>
+        <form class="ask" data-mail="">
+          <fieldset><legend>What do you need?</legend>
+            <label><input type="radio" name="kind" value="A new app" checked /><span>A new app</span></label>
+            <label><input type="radio" name="kind" value="One of your apps for my business" /><span>One of your apps for my business</span></label>
+            <label><input type="radio" name="kind" value="Something else" /><span>Something else</span></label>
+          </fieldset>
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" /></label>
+          <label class="field"><span>What should it do?</span><textarea name="msg" rows="4"></textarea></label>
+          <button class="btn" type="submit">Write the email</button>
+          <p class="fine">This opens a draft in your own email app. Nothing you type is stored here.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!--footer-->
+  <nav class="dock" aria-label="Apps"><!--dock--></nav>
+  <dialog class="player"><button type="button" class="close">Close game</button><iframe title="Game" allow="autoplay; fullscreen"></iframe></dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
