@@ -6,13 +6,17 @@ The website for the seven apps on the App Store. Plain HTML, CSS and JavaScript,
 - Words, links and features for each app: `scripts/apps.mjs`. The page for each app is made from that file.
 - The seven demos: `src/toys/`. The tile field at the top: `src/hero.js`.
 - `play/` holds web builds of SnakeGrows and Wickloop. Replace them when the games change.
-- Site address and contact email: `.env.site`, which stays on this computer (copy `.env.site.example` on a new one).
-- `npm run deploy` builds the site and publishes it on Cloudflare. Sign in once with `npx wrangler login`.
+- Site address and contact email: `.env.site` on this computer (copy `.env.site.example`), and the repository variables `SITE_URL` and `CONTACT_EMAIL` on GitHub (Settings > Secrets and variables > Actions > Variables). Without an email the contact section is left out.
+- Pushing to `main` publishes the site on GitHub Pages (`.github/workflows/publish.yml`).
 
-## Domain
+## Domain records
 
-`sopaneeltech.com` is registered at Hostinger. To connect it:
+`sopaneeltech.com` is registered at Hostinger. Its DNS records for this site:
 
-1. In Cloudflare, choose Domains > Onboard a domain, enter `sopaneeltech.com` and pick the Free plan.
-2. Cloudflare shows two nameservers. At Hostinger, open the domain, choose DNS / Nameservers and replace the two `dns-parking.com` names with them.
-3. When Cloudflare shows the domain as active, turn on `routes` in `wrangler.jsonc` and run `npm run deploy`. Cloudflare then makes the records and the certificate.
+| Type  | Name  | Value |
+|-------|-------|-------|
+| A     | `@`   | `185.199.108.153` |
+| A     | `@`   | `185.199.109.153` |
+| A     | `@`   | `185.199.110.153` |
+| A     | `@`   | `185.199.111.153` |
+| CNAME | `www` | `sopaneelmaskar.github.io` |

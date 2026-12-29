@@ -3,4 +3,3 @@ dist
 apps
 .env.site
 .DS_Store
-.wrangler

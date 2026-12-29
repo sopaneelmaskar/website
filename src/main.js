@@ -113,8 +113,8 @@ function update() {
   const past = end < vh * 0.5
   if (past) here = null
   if (end < 40) under = null
-  const card = $('.contact-in').getBoundingClientRect()
-  const ink = under ? [under.ink, under.inks.backgroundColor] : card.top < 36 && card.bottom > 36 ? ['#eef2f2', '#14191b'] : ['', '']
+  const card = $('.contact-in')?.getBoundingClientRect()
+  const ink = under ? [under.ink, under.inks.backgroundColor] : card?.top < 36 && card.bottom > 36 ? ['#eef2f2', '#14191b'] : ['', '']
   if (ink[0] !== nav) {
     nav = ink[0]
     root.style.setProperty('--nav', ink[0])
@@ -177,9 +177,9 @@ document.addEventListener('click', (e) => {
 $('.close', player).addEventListener('click', () => player.close())
 player.addEventListener('close', () => { $('iframe', player).src = 'about:blank' })
 
-/* Contact */
+/* Contact (left out of the page when no address is set) */
 const form = $('.ask')
-form.addEventListener('submit', (e) => {
+form?.addEventListener('submit', (e) => {
   e.preventDefault()
   const d = new FormData(form)
   const body = [d.get('msg'), d.get('name') && `\n${d.get('name')}`].filter(Boolean).join('\n')

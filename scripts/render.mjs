@@ -27,6 +27,11 @@ export const actions = (a, up) => `<p class="actions"><a class="btn" href="${a.s
 
 export const dock = () => apps.map((a) => `<a href="#${a.slug}" data-app="${a.slug}"><img src="/icons/${a.slug}-180.webp" alt="${a.name}" width="180" height="180" /></a>`).join('')
 
+// Without a contact email there is no contact section, and its links lead to the App Store instead.
+export const cta = (up) => site.email
+  ? `<a class="top-cta" href="${up}#contact">Work with me</a>`
+  : `<a class="top-cta" href="${site.store}">App Store</a>`
+
 export const mail = () => site.email
   ? `<p class="mail"><a href="mailto:${site.email}">${site.email}</a><button type="button" class="copy-mail">Copy</button></p>`
   : ''
@@ -34,7 +39,7 @@ export const mail = () => site.email
 export const footer = (up) => `<footer class="foot">
     <p>Made by ${site.name}</p>
     <ul>${apps.map((a) => `<li><a href="${up}apps/${a.slug}/">${a.name}</a></li>`).join('')}</ul>
-    <ul><li><a href="${site.store}">App Store page</a></li><li><a href="https://sopaneelmaskar.github.io/privacy-policy/">Privacy policies</a></li><li><a href="${up || './'}#contact">Contact</a></li></ul>
+    <ul><li><a href="${site.store}">App Store page</a></li><li><a href="https://sopaneelmaskar.github.io/privacy-policy/">Privacy policies</a></li>${site.email ? `<li><a href="${up || './'}#contact">Contact</a></li>` : ''}</ul>
   </footer>`
 
 export const appPage = (a) => {
@@ -54,7 +59,7 @@ export const appPage = (a) => {
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body class="detail" style="--bg:${a.bg};--ink:${a.ink};--accent:${a.accent};--on-accent:${a.onAccent}">
-  <header class="top"><a class="brand" href="${up}">Sopaneel Maskar</a><a class="top-cta" href="${up}#contact">Work with me</a></header>
+  <header class="top"><a class="brand" href="${up}">Sopaneel Maskar</a>${cta(up)}</header>
   <main>
     <section class="d-hero">
       <img class="d-icon" src="/icons/${a.slug}.webp" alt="" width="512" height="512" />
@@ -67,7 +72,7 @@ export const appPage = (a) => {
     </section>
     ${a.shots ? `<section class="d-shots${a.wide ? ' wide' : ''}" aria-label="Screenshots" tabindex="0">${Array.from({ length: a.shots }, (_, i) => `<img src="/shots/${a.slug}/${i + 1}.webp" alt="${a.name} screenshot ${i + 1}" loading="lazy" width="${a.wide ? 1200 : 640}" height="${a.wide ? 552 : tall}" />`).join('')}</section>` : ''}
     <section class="d-feats">${a.features.map(([h, items]) => `<div><h2>${h}</h2><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</section>
-    <section class="d-know"><h2>Good to know</h2><ul>${a.know.map((k) => `<li>${k}</li>`).join('')}</ul><p><a href="${a.privacy}">Privacy policy</a> <a href="${up}#contact">Get help</a></p></section>
+    <section class="d-know"><h2>Good to know</h2><ul>${a.know.map((k) => `<li>${k}</li>`).join('')}</ul><p><a href="${a.privacy}">Privacy policy</a>${site.email ? ` <a href="${up}#contact">Get help</a>` : ''}</p></section>
     <a class="d-next" href="${up}apps/${next.slug}/"><img src="/icons/${next.slug}-180.webp" alt="" width="180" height="180" /><span>Next: ${next.name}</span></a>
   </main>
   ${footer(up)}
