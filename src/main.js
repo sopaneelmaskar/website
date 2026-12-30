@@ -15,6 +15,7 @@ const games = { wickloop: 'wickloop', snakegrows: 'snake' }
 const $ = (s, el = document) => el.querySelector(s)
 const root = document.documentElement
 const dock = $('.dock')
+const header = $('.top')
 const upLink = $('.to-top')
 const hero = $('.hero')
 const ICON = 132
@@ -130,8 +131,8 @@ function update() {
   const past = end < vh * 0.5
   if (past) here = null
   if (end < 40) under = null
-  const card = $('.contact-in')?.getBoundingClientRect()
-  const ink = under ? [under.ink, under.inks.backgroundColor] : card?.top < 36 && card.bottom > 36 ? ['#eef2f2', '#14191b'] : ['', '']
+  header.classList.toggle('bar', end < vh) // from here on the page scrolls under the header
+  const ink = under ? [under.ink, under.inks.getPropertyValue('--bg')] : ['', '']
   if (ink[0] !== nav) {
     nav = ink[0]
     root.style.setProperty('--nav', ink[0])

@@ -28,7 +28,10 @@ a { color: inherit; }
 .skip:focus { top: 12px; }
 
 /* Header */
-.top { position: fixed; z-index: 60; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gut); color: var(--nav, var(--ink)); pointer-events: none; transition: color .35s; }
+.top { position: fixed; z-index: 60; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--gut); color: var(--nav, var(--ink)); pointer-events: none; transition: color .35s, background-color .35s; }
+/* Where the page scrolls under the header, it gets a background. Over a pinned demo it stays clear. */
+.top.bar, html:not(.open) .top { background: color-mix(in srgb, var(--nav-under, var(--floor)) 93%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); pointer-events: auto; }
+html:not(.open) { scroll-padding-top: 84px; }
 .top a { pointer-events: auto; text-decoration: none; }
 .brand { font: 700 18px/1 var(--display); padding: 10px 0; }
 .top-cta { font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 14px; border: 1.5px solid currentColor; white-space: nowrap; }
@@ -177,7 +180,8 @@ h1 { font: 760 clamp(2.7rem, min(7.1vw, 12.6svh), 6.9rem)/1.02 var(--display); f
 .promise li { padding: 22px 0; border-top: 1.5px solid #b4bdbf; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; max-width: 42ch; }
 .promise li:last-child { border-bottom: 1.5px solid #b4bdbf; }
 .contact { position: relative; z-index: 2; background: var(--floor); padding: 0 clamp(8px, 1.6vw, 24px) 24px; }
-.contact-in { background: #14191b; color: #eef2f2; border-radius: clamp(34px, 5vw, 72px); padding: clamp(84px, 7vw, 104px) clamp(22px, 6vw, 96px) clamp(36px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 7vw; --accent: #eef2f2; --on-accent: #14191b; }
+html.open .contact { scroll-margin-top: 80px; }
+.contact-in { background: #14191b; color: #eef2f2; border-radius: clamp(34px, 5vw, 72px); padding: clamp(36px, 5vw, 72px) clamp(22px, 6vw, 96px) clamp(36px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 7vw; --accent: #eef2f2; --on-accent: #14191b; }
 .contact-in p { margin-top: 20px; max-width: 42ch; }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; }
 .mail button { min-height: 44px; border: 0; border-radius: 13px; padding: 8px 14px; background: #2b3438; font-size: 15px; font-weight: 600; }
@@ -254,6 +258,7 @@ html:not(.open) .hero .pin { position: relative; min-height: 600px; }
   body { font-size: 16px; line-height: 1.45; }
   .brand { font-size: 16px; }
   .top { padding-block: 12px; }
+  html.open .contact { scroll-margin-top: 68px; }
   .hero-text { top: 84px; }
   h1 { font-size: clamp(2.5rem, 12vw, 4.4rem); }
   .hero-text p { margin: 16px 0; }
