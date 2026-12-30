@@ -43,6 +43,19 @@ export const footer = (up) => `<footer class="foot">
     <ul><li><a href="${site.store}">App Store page</a></li><li><a href="https://sopaneelmaskar.github.io/privacy-policy/">Privacy policies</a></li>${site.email ? `<li><a href="${up || './'}#contact">Contact</a></li>` : ''}</ul>
   </footer>`
 
+export const toTop = '<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>'
+
+// The app pages have no other script, so theirs is written into the page. The home page's is in main.js.
+const toTopScript = `<script>{
+    const link = document.querySelector('.to-top'), show = () => link.classList.toggle('on', scrollY > 8)
+    addEventListener('scroll', show, { passive: true }); show()
+    link.addEventListener('click', (e) => {
+      e.preventDefault()
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      document.querySelector('.brand').focus({ preventScroll: true })
+    })
+  }</script>`
+
 export const appPage = (a) => {
   const up = '../../'
   const next = apps[(apps.indexOf(a) + 1) % apps.length]
@@ -77,6 +90,8 @@ export const appPage = (a) => {
     <a class="d-next" href="${up}apps/${next.slug}/"><img src="/icons/${next.slug}-180.webp" alt="" width="180" height="180" /><span>Next: ${next.name}</span></a>
   </main>
   ${footer(up)}
+  ${toTop}
+  ${toTopScript}
 </body>
 </html>
 `

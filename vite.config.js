@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { apps } from './scripts/apps.mjs'
 import site from './site.config.mjs'
-import { appPage, head, footer, dock, mail, cta, actions, robots, sitemap } from './scripts/render.mjs'
+import { appPage, head, footer, dock, mail, cta, actions, toTop, robots, sitemap } from './scripts/render.mjs'
 
 const root = import.meta.dirname
 const input = { home: resolve(root, 'index.html'), missing: resolve(root, '404.html') }
@@ -28,6 +28,7 @@ const fill = {
       .replace('<!--mail-->', () => mail())
       .replace('data-mail=""', () => `data-mail="${site.email}"`)
       .replace('<!--dock-->', () => dock())
+      .replace('<!--to-top-->', () => toTop)
       .replace(/<!--actions:([\w-]+)-->/g, (_, slug) => actions(apps.find((a) => a.slug === slug), '')),
   },
   buildStart() {

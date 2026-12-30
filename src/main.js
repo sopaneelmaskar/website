@@ -15,6 +15,7 @@ const games = { wickloop: 'wickloop', snakegrows: 'snake' }
 const $ = (s, el = document) => el.querySelector(s)
 const root = document.documentElement
 const dock = $('.dock')
+const upLink = $('.to-top')
 const hero = $('.hero')
 const ICON = 132
 
@@ -144,6 +145,7 @@ function update() {
     })
   }
   dock.classList.toggle('up', y > vh * 0.75 && !past)
+  upLink.classList.toggle('on', y > 8)
 }
 
 let queued = false
@@ -173,8 +175,17 @@ const go = (slug, jump) => {
   scrollTo({ top: s.top + 1, behavior: jump || still || Math.abs(s.top - scrollY) > vh * 4 ? 'auto' : 'smooth' })
   return true
 }
+// Back to the start. From far down it skips to the first app, which then closes into its icon on the way up.
+const toTop = () => {
+  tops()
+  if (!still) scrollTo(0, Math.min(scrollY, sections[0].top))
+  scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
+  $('.brand').focus({ preventScroll: true })
+  history.replaceState(null, '', location.pathname + location.search)
+}
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]')
+  if (a?.hash === '#top') { e.preventDefault(); toTop(); return }
   if (a && go(a.hash.slice(1))) { e.preventDefault(); history.replaceState(null, '', a.hash) }
 })
 
