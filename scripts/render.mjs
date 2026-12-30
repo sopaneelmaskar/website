@@ -8,6 +8,7 @@ export const head = ({ up = '', path = '/', title = 'Sopaneel Maskar: iPhone app
     ? { '@context': 'https://schema.org', '@type': app.play ? ['VideoGame', 'MobileApplication'] : 'MobileApplication', name: app.full, description: app.line, operatingSystem: app.os, applicationCategory: app.category, installUrl: app.store, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: site.name } }
     : { '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: 'App developer', sameAs: [site.store] }
   return [
+    ...['anybody', 'onest'].map((f) => `<link rel="preload" href="/src/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin />`),
     `<link rel="icon" href="${up}favicon.svg" type="image/svg+xml" />`,
     `<link rel="apple-touch-icon" href="${up}apple-touch-icon.png" />`,
     `<meta property="og:type" content="website" />`,

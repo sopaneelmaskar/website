@@ -10,6 +10,8 @@ const toys = {
   snake: () => import('./toys/snake.js'),
 }
 
+const games = { wickloop: 'wickloop', snakegrows: 'snake' }
+
 const $ = (s, el = document) => el.querySelector(s)
 const root = document.documentElement
 const dock = $('.dock')
@@ -51,9 +53,21 @@ const measure = () => {
 }
 const tops = () => sections.forEach((s) => { s.top = s.el.getBoundingClientRect().top + scrollY })
 
+// Fetches a game's files ahead of time, so it opens as soon as someone presses Play.
+const warmed = new Set()
+const warm = async (game) => {
+  if (!game || warmed.has(game) || navigator.connection?.saveData) return
+  warmed.add(game)
+  try {
+    const page = await (await fetch(`play/${game}/index.html`)).text()
+    await Promise.all([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(async ([, file]) => (await fetch(`play/${game}/${file}`)).arrayBuffer()))
+  } catch { warmed.delete(game) }
+}
+
 const load = (s) => {
   if (s.loading) return
   s.loading = true
+  warm(games[s.slug])
   toys[s.el.dataset.toy]().then(async (m) => {
     s.toy = await m.default(s.world)
     update()
@@ -63,7 +77,7 @@ const load = (s) => {
   })
 }
 
-let shown = null, nav = ''
+let shown = null, nav = '', settled = false
 function update() {
   const y = scrollY
   let here = null, under = null
@@ -73,7 +87,9 @@ function update() {
     const p = clamp(1 - r / vh)
     const covered = next ? next.top - y <= 0 : r < -s.el.offsetHeight
     const seen = open ? p > 0.1 && !covered : r < vh && r > -s.el.offsetHeight
-    if (r < vh * 2.2) load(s)
+    // Load what is close by, not what was jumped over. The opening scene goes first, unless someone is already here.
+    const passed = next && next.top - y < -vh
+    if (!passed && (settled ? r < vh * 2.2 : p > 0)) load(s)
     s.toy?.active(seen)
     if (p > 0.55) here = s
     if (p > 0.95) under = s
@@ -194,18 +210,23 @@ $('.copy-mail')?.addEventListener('click', async (e) => {
 measure()
 addEventListener('load', measure)
 document.fonts?.ready.then(() => { tops(); update() })
-// Fetch the rest quietly, so fast scrollers never wait for a demo.
-addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(() => Object.values(toys).forEach((get) => get().catch(() => {}))))
 
 // A shared link opens its section. On a reload the browser puts the reader back where they were.
 if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'navigate') requestAnimationFrame(() => go(location.hash.slice(1), true))
 
+// The tiles' pictures come down next to the 3D code instead of after it.
+const faces = sections.map((s) => Object.assign(new Image(), { crossOrigin: 'anonymous', src: s.icon.src.replace('-180', '') }))
 import('./hero.js').then((m) => {
-  scene = m.default($('.hero-gl'), $('.tile-tag'), sections.map((s) => ({ slug: s.slug, name: s.h2.textContent, icon: s.icon.src.replace('-180', '') })), { icon: ICON, go })
+  scene = m.default($('.hero-gl'), $('.tile-tag'), sections.map((s, i) => ({ slug: s.slug, name: s.h2.textContent, icon: faces[i].src })), { icon: ICON, go })
   loop(() => {
     const on = scrollY < sections[0].top
     if (on || scene.wasOn) scene.draw()
     scene.wasOn = on
   }, true)
   update()
-}).catch((err) => { console.error('hero', err); hero.classList.add('flat') })
+}).catch((err) => { console.error('hero', err); hero.classList.add('flat') }).finally(() => {
+  settled = true
+  update()
+  // Fetch the rest quietly, so fast scrollers never wait for a demo.
+  Object.values(toys).forEach((get) => get().catch(() => {}))
+})

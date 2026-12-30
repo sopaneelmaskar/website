@@ -42,8 +42,25 @@ const fill = {
   },
 }
 
+// Fewer trips before anything shows: the styles travel inside each page, and the home page asks for its 3D scene at once.
+const fast = {
+  name: 'site-fast',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, { bundle, path }) {
+      if (!bundle) return html
+      const out = html.replace(/<link rel="stylesheet"[^>]*href="([^"]*?)(assets\/[^"]+\.css)"[^>]*>/, (_, up, file) =>
+        `<style>${String(bundle[file].source).trim().replaceAll('url(./', `url(${up}assets/`)}</style>`)
+      if (path !== '/index.html') return out
+      const hero = Object.values(bundle).find((c) => c.type === 'chunk' && c.name === 'hero')
+      const files = [hero.fileName, ...hero.imports.filter((f) => !html.includes(f))]
+      return out.replace('</head>', () => `${files.map((f) => `  <link rel="modulepreload" crossorigin href="./${f}" fetchpriority="low">\n`).join('')}</head>`)
+    },
+  },
+}
+
 export default defineConfig({
   base: './',
-  plugins: [fill],
+  plugins: [fill, fast],
   build: { rolldownOptions: { input }, target: 'es2022', chunkSizeWarningLimit: 900 },
 })

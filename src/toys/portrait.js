@@ -1,18 +1,27 @@
 import { loop, fit, clamp, damp, still } from '../lib.js'
 
 const COUNT = 25, MAX = 100
+const FIRST = 18 // the picture nearest to where the light starts
 const names = [[14, 'Butterfly light'], [44, 'Loop light'], [74, 'Rembrandt light'], [999, 'Split light']]
 
 // Real output of AI Portrait's lighting engine: one photo, the key light at 25 angles.
 export default async function portrait(world) {
   const canvas = world.querySelector('.toy canvas'), lamp = world.querySelector('.lamp'), label = world.querySelector('.light-name')
   const slider = world.querySelector('input'), toy = world.querySelector('.toy'), g = canvas.getContext('2d')
-  const frames = await Promise.all(Array.from({ length: COUNT }, (_, i) => new Promise((done) => {
-    const im = new Image()
-    im.onload = im.onerror = () => done(im)
-    im.src = `toys/light/s${String(i).padStart(2, '0')}.webp`
-  })))
   let goal = 46, angle = 46, touched = false, shown = '', drawn = null, w = 0, h = 0
+  // One picture is enough to start. The others follow, every third one first, and the light blends between those that are here.
+  const frames = Array(COUNT).fill(null)
+  const get = async (i) => {
+    const im = new Image()
+    im.src = `toys/light/s${String(i).padStart(2, '0')}.webp`
+    await im.decode()
+    frames[i] = im
+    drawn = null
+  }
+  const near = (i, step) => { while (i >= 0 && i < COUNT && !frames[i]) i += step; return i }
+  await get(FIRST)
+  const rest = [...frames.keys()].filter((i) => i !== FIRST), some = (list) => Promise.allSettled(list.map(get))
+  some(rest.filter((i) => i % 3 === 0)).then(() => some(rest.filter((i) => i % 3)))
   fit(canvas, (a, b, r) => { w = a; h = b; g.setTransform(r, 0, 0, r, 0, 0); drawn = null })
 
   const aim = (e) => {
@@ -30,10 +39,13 @@ export default async function portrait(world) {
     if (drawn !== null && Math.abs(drawn - angle) < 0.02) return
     drawn = angle
     const f = ((angle + MAX) / (2 * MAX)) * (COUNT - 1), i = Math.min(COUNT - 2, Math.floor(f))
+    const lo = near(i, -1), hi = near(i + 1, 1)
     g.globalAlpha = 1
-    g.drawImage(frames[i], 0, 0, w, h)
-    g.globalAlpha = f - i
-    g.drawImage(frames[i + 1], 0, 0, w, h)
+    g.drawImage(frames[lo] ?? frames[hi], 0, 0, w, h)
+    if (frames[lo] && frames[hi]) {
+      g.globalAlpha = (f - lo) / (hi - lo)
+      g.drawImage(frames[hi], 0, 0, w, h)
+    }
 
     const a = (angle * Math.PI) / 180
     const cx = toy.clientWidth / 2, reach = Math.min(cx - 50, w * 0.62)
